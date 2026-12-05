@@ -5,10 +5,10 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 10,
+		gaps_in = 7,
+		gaps_out = 30,
 
-		border_size = 1,
+		border_size = 0,
 
 		col = {
 			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
@@ -30,7 +30,7 @@ hl.config({
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 0.95,
-		inactive_opacity = 0.5,
+		inactive_opacity = 0.95,
 
 		shadow = {
 			enabled = true,

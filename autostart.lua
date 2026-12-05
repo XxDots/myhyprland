@@ -14,3 +14,14 @@ local vars = require("variables")
 -- 	hl.exec_cmd("nm-applet")
 -- 	hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
+
+-- Quickshell status bar
+hl.on("hyprland.start", function()
+	hl.exec_cmd("qs -n -c oreo")
+end)
+
+-- Clipboard history watcher (cliphist). The script is idempotent, so
+-- restarting Hyprland won't spawn duplicate watchers.
+hl.on("hyprland.start", function()
+	hl.exec_cmd("sh -c '~/.config/hypr/scripts/clipboard-watch.sh'")
+end)

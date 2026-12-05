@@ -10,6 +10,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Programs
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("/home/oreo/.local/bin/toggle-applauncher"))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 -- hl.bind(
@@ -18,12 +19,26 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(vars.menu))
+hl.bind("ALT + Return", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(vars.menu))
+
+-- Clipboard history (cliphist + fuzzel panel)
+hl.bind(
+	"SUPER + V",
+	hl.dsp.exec_cmd(
+		'sh -c \'cliphist list | fuzzel --dmenu --prompt "Clipboard: " | awk "{print \\$1}" | xargs -r -I {} cliphist decode {} | wl-copy\''
+	)
+)
+
+-- Notification history panel (Quickshell, bottom-right)
+-- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("/home/oreo/.local/bin/toggle-notifications"))
+
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
--- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Reload this config (same as running `hyprctl reload`)
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.reload_config())
+-- hl.bind(mainMod .. " + SHIFT + R", hl.dsp.reload_config())
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload; qs kill -c oreo; sleep 0.3; qs -n -c oreo"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind("ALT + H", hl.dsp.focus({ direction = "left" }))
@@ -56,6 +71,10 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT+ UP", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(
@@ -86,3 +105,6 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- ScreenShot: freeze screen, select region, copy to clipboard
+hl.bind("ALT + Z", hl.dsp.exec_cmd("sh -c '~/.config/hypr/scripts/screenshot.sh'"))
